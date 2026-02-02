@@ -1,0 +1,28 @@
+# Git
+.git
+.gitignore
+
+# Python/Environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+.env
+
+# Large Files & Archives
+*.tar.gz
+*.zip
+*.wav
+*.mp4
+*.png
+*.jpg
+.DS_Store
+
+# Models & Weights (They are downloaded at runtime inside container)
+*.safetensors
+*.bin
+*.pth
+chatterbox-api/

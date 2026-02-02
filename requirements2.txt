@@ -1,0 +1,23 @@
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-dotenv==1.0.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+httpx==0.26.0
+python-multipart==0.0.6
+aiofiles==23.2.1
+replicate>=1.0.0
+# AI / Local Inference
+torch
+torchaudio
+diffusers==0.26.3
+transformers>=4.40.0
+accelerate==0.27.2
+safetensors==0.4.2
+scipy==1.12.0
+librosa==0.10.1
+pyloudnorm==0.1.1
+perth
+omegaconf
+einops
+numpy<2

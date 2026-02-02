@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # 1. AI Generation API (GPU Enabled)
+  ai-api:
+    build: .
+    container_name: ai_api_container
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - huggingface_cache:/root/.cache/huggingface
+    environment:
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN}
+      - OLLAMA_HOST=http://ollama:11434  # Talk to the ollama container
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    networks:
+      - ai_network
+
+  # 2. Ollama Service (GPU Enabled)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_container
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - ai_network
+
+  # 3. n8n Workflow Automation (Optional - kept for convenience)
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n_container
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=Africa/Cairo
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: unless-stopped
+    networks:
+      - ai_network
+
+volumes:
+  huggingface_cache:
+  ollama_data:
+  n8n_data:
+
+networks:
+  ai_network:
+    driver: bridge

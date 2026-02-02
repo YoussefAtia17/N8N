@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment variables and secrets
+.env
+*.pem
+*.key
+
+# Logs
+*.log
+app.log
+ollama.log
+pull.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project-specific
+ai-api-*.tar.gz
+ai-api.tar.gz
+*.wav
+*.mp4
+*.png
+*.jpg
+*.jpeg
+
+# Deployment scripts
+*.exp
+
+# IDE
+.vscode/
+.idea/
+.cursor/
+.agent/
